@@ -4,6 +4,10 @@ import argparse
 from person import person_to_dict
 from filehandling import readData
 
+#college install python path
+#import sys; print( sys.executable )
+#c:\Users\000926368\AppData\Local\Programs\Python\Python310\python.exe
+
 #not needed for running on command line
 #loc = os.environ["HOME"] + "\\Documents\\user_mgr"
 #os.chdir(loc)
