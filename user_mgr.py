@@ -1,13 +1,29 @@
 import os
 import json
+import argparse
 from person import person_to_dict
 from filehandling import readData
 
-loc = os.environ["HOME"] + "\\Documents\\user_mgr"
-os.chdir(loc)
+#not needed for running on command line
+#loc = os.environ["HOME"] + "\\Documents\\user_mgr"
+#os.chdir(loc)
 
-filename = loc + "\\MOCK_DATA.csv" 
-
+filename = "MOCK_DATA.csv" 
 alldata = readData( filename )
 
-print( json.dumps(alldata, default=person_to_dict, indent=4) )
+parser=argparse.ArgumentParser(
+    description="Listing Arguments Example",
+    prefix_chars='-'
+    )
+parser.add_argument('--version', action='version', version='%(prog)s 1.0')
+parser.add_argument('--list', action='store_true', help="list all of the people in the CSV file")
+parser.add_argument('--json', action='store_true', help="json all of the people in the CSV file")
+
+args=parser.parse_args()
+
+if( args.list == True ):
+    for item in alldata:
+        print(item)
+    
+if( args.json == True ):
+    print( json.dumps(alldata, default=person_to_dict, indent=4) )
